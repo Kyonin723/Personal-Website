@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="320" viewBox="0 0 160 320">
+  <defs>
+    <linearGradient id="silk" x2="1" y2="0">
+      <stop stop-color="#1b3027"/><stop offset=".48" stop-color="#294235"/><stop offset="1" stop-color="#1b3027"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="sprig" fill="none" stroke="#a58b58" stroke-width=".7" opacity=".24">
+      <path d="M40 0v72M40 10c-15 4-15 17 0 23 15-6 15-19 0-23zm0 31c-12-13-19-7-12 2l12 10 12-10c7-9 0-15-12-2M40 60l-4 4 4 4 4-4z"/>
+      <path d="M40 22c-4-5-7-4-7 0s4 8 7 11c3-3 7-7 7-11s-3-5-7 0"/>
+    </g>
+  </defs>
+  <path fill="#101c17" d="M0 0h160v320H0z"/>
+  <path fill="url(#silk)" d="M10 0h60v320H10zM90 0h60v320H90z"/>
+  <path stroke="#a58b58" stroke-opacity=".22" d="M7 0v320M73 0v320M87 0v320M153 0v320"/>
+  <path stroke="#06130d" stroke-opacity=".6" d="M12 0v320M68 0v320M92 0v320M148 0v320"/>
+  <use href="#sprig" y="24"/><use href="#sprig" x="80" y="184"/>
+  <path filter="url(#grain)" opacity=".075" d="M0 0h160v320H0z"/>
+</svg>

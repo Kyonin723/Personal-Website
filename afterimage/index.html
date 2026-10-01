@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f0e7"><title>AfterImage — A different perspective</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="../index.html#library" class="back">↖ 返回作品书架</a><a class="wordmark" href="#">AFTERIMAGE<span>®</span></a><span class="edition">YINZE LI · GRADUATION PROJECT</span></header>
+<main>
+<section class="experience" aria-labelledby="title">
+<div class="eyebrow"><span>ONE WORLD. TWO PERSPECTIVES.</span><span>UNITY / 2D ↔ 3D</span></div>
+<h1 id="title">After<span>Image</span><sup>01—09</sup></h1>
+<div class="stage-layout">
+<aside class="intro"><span class="small-label">换个角度，世界不同。</span><h2>A slice of<br>another world.</h2><p>世界分裂成两个维度。<br>答案，藏在另一个视角里。</p><p class="instruction">九块苹果，九段设计故事。<br>点击一块，走进 AfterImage。</p><a href="https://www.youtube.com/watch?v=pGtHw2mqUew&amp;t=217s" target="_blank" rel="noopener" class="video-link">观看游戏演示 <span>↗</span></a></aside>
+<div class="stage" id="stage"><canvas id="apple" aria-label="可拖动旋转的九块苹果。也可以使用下方章节按钮浏览。"></canvas><div id="piece-labels" aria-label="苹果章节"></div><span class="axis axis-y">Y</span><span class="axis axis-x">X</span><div class="stage-note"><span class="dot"></span><span id="mode-note" aria-live="polite">3D 空间 · 拖动旋转 / 点击探索</span></div><p id="fallback" hidden>使用下方九个章节，探索这个世界。</p></div>
+<aside class="controls"><span class="small-label">CHANGE YOUR<br>PERSPECTIVE</span><div class="mode-switch" aria-label="切换视角"><button id="mode-2d" aria-pressed="false">2D</button><button id="mode-3d" aria-pressed="true">3D</button></div><button id="spread" class="round-control" aria-pressed="true" title="合拢苹果">↗↙</button><span class="control-caption" id="spread-label">合拢苹果</span><button id="reset" class="reset">↺ 重置视角</button></aside>
+</div>
+<div class="chapter-heading"><span>EXPLORE THE NINE SLICES</span><span id="hover-title">选择一块，开启故事 ↘</span></div><nav id="chapters" class="chapters" aria-label="项目章节"></nav>
+</section>
+<footer><span>AFTERIMAGE — PERSONAL GRADUATION PROJECT</span><span>设计 · 探索 · 切换维度</span><a href="https://padlet.com/artslondon/padlet-hwrs9r6jdk6nhmvv" target="_blank" rel="noopener">游戏更新日志 ↗</a></footer>
+</main>
+<dialog id="reader" aria-labelledby="reader-title"><div class="reader-bar"><span id="reader-count"></span><button id="close" aria-label="关闭章节">关闭 ✕</button></div><article id="reader-body"></article><div class="reader-nav"><button id="previous">← 上一块</button><span>换个角度，再看一次。</span><button id="next">下一块 →</button></div></dialog>
+
+<script defer src="vendor/three.browser.js"></script><script defer src="app.js"></script>
+</body></html>
+

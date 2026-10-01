@@ -1,0 +1,13 @@
+.story-language{display:flex;gap:8px;margin:22px 0}.story-language button,.inline-text-edit{background:none;border:1px solid #867952;color:var(--muted);padding:8px 18px;cursor:pointer;font:inherit}.story-language button[aria-pressed=true]{background:#e5d6b4;color:#222c25;border-color:#e5d6b4}.story-copy[hidden],#story h2[hidden],.inline-text-edit[hidden]{display:none!important}.chinese-story{columns:1;max-width:900px;line-height:2.05;font-family:var(--sans);font-size:1.05rem}.chinese-story p+p{margin-top:25px}[data-text-id]{white-space:pre-line}.inline-text-edit{font-size:.75rem;padding:5px 12px;margin:0 0 16px}#text-editor textarea{display:block;width:100%;resize:vertical;min-height:180px;padding:14px;background:#233129;color:var(--paper);border:1px solid #867952;font:1rem/1.8 var(--sans)}html:not(.local-editing) .author-only{display:none!important}.story-opening .inline-text-edit{margin-top:-15px}html:not(.local-editing) .step-figure:has(img:not(.custom-image)){display:none}
+.practice{position:relative;isolation:isolate;background-color:#14241c;background-image:linear-gradient(180deg,rgba(8,14,11,.3),rgba(8,14,11,.12) 45%,rgba(8,14,11,.45)),url('assets/victorian-stripes.svg');background-size:100% 100%,104px 208px;box-shadow:inset 0 1px #ad946438,inset 0 24px 40px #0003,inset 0 -20px 35px #0003;border-top-color:#7d795345}
+.practice:before{content:'';position:absolute;inset:18px;border:1px solid #ac94642b;pointer-events:none;z-index:-1}
+.practice .practice-list{background:#0a130f66;padding:28px 30px 0;border:1px solid #9a8b5d30;box-shadow:0 8px 30px #0002}
+.practice .section-heading{text-shadow:0 2px 5px #0008}.practice .practice-list p,.practice .section-note{color:#d2c8b0}
+@media(max-width:760px){.practice{background-size:100% 100%,80px 160px}.practice .practice-list{padding:22px 20px 0}.practice:before{inset:10px}}
+.site-header,.story-opening,.project,.author,footer{background-color:transparent}
+body{background-color:#14241c;background-image:linear-gradient(90deg,rgba(6,13,9,.32),rgba(6,13,9,.08) 45%,rgba(6,13,9,.32)),url('assets/victorian-stripes.svg');background-size:100% 100%,104px 208px;background-repeat:repeat}
+.site-header{border-bottom:1px solid #ad946430;background-color:#0b150d44}
+.story-opening,.project,.author{background-image:linear-gradient(90deg,#0b150d55,#0b150d22 50%,#0b150d55);text-shadow:0 1px 3px #0007}
+footer{background-color:#0b150d66}.story-copy,.project-copy,.author-copy{color:#d2c8b0}
+@media(max-width:760px){body{background-size:100% 100%,80px 160px}}
+.story-opening,.author{background:var(--ink);text-shadow:none}
