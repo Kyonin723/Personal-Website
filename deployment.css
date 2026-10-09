@@ -1,0 +1,2 @@
+/* Deployment-only: local authoring files remain editable. */
+.editor-bar,.edit-only,#status,#save-status,#edit-dialog,#editor,#asset-editor,#asset-editor-open,#text-editor,.inline-text-edit,.author-only,#viewer-replace,[data-edit-image],.personal-link details{display:none!important}

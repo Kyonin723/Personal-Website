@@ -1,0 +1,142 @@
+/* A theme confined to the company / unit archive. */
+#characters[data-archive=corporate]:after{content:'';position:absolute;inset:12px;border:2px solid #222;pointer-events:none;transform:rotate(.12deg)}
+#characters[data-archive=corporate] .character-dossier:after{content:'';position:absolute;inset:7px;border:1px solid #222;transform:rotate(-.5deg);pointer-events:none}
+#characters[data-archive=corporate] .section-heading:before{content:'COMPANY / UNIT RECORDS · PERSONNEL EDITION';display:block;font:10px/1.5 'Courier New',monospace;letter-spacing:.15em;border-bottom:1px solid #333;padding-bottom:10px;margin-bottom:18px}
+#characters[data-archive=corporate] .character-dossier{background-image:repeating-linear-gradient(0deg,#00000005 0 1px,transparent 1px 4px);border-width:2px;box-shadow:4px 5px 0 #222}
+body:has(#characters[data-archive=corporate]:not([hidden])){background:#deded8;color:#202020}
+body:has(#characters[data-archive=corporate]:not([hidden])) header{background:#eaeae4;color:#161616;border-bottom:3px double #222;font-family:'Courier New',monospace}
+body:has(#characters[data-archive=corporate]:not([hidden])) header:after{display:none}
+#characters[data-archive=corporate]{--blue:#222;--cream:#efefe9;background:linear-gradient(#eeeeE5ed,#eeeeE5ed),repeating-conic-gradient(#1b1b1b 0% 25%,#f6f6f0 0% 50%) 0 0/72px 72px;color:#202020;max-width:none;padding-top:125px}
+#characters[data-archive=corporate] .section-heading{background:#f0f0e8;border-top:6px solid #222;border-bottom:3px double #222;padding:22px 24px;box-shadow:5px 5px 0 #0001}
+#characters[data-archive=corporate] .section-heading h1{font:bold clamp(36px,5vw,70px)/1.1 'Times New Roman',serif;letter-spacing:-.045em;margin:12px 0}
+#characters[data-archive=corporate] .eyebrow{color:#222;font-family:'Courier New',monospace;letter-spacing:.12em}
+#characters[data-archive=corporate] .character-stage{gap:6%;grid-template-columns:1fr 1.12fr;padding:65px 35px 25px;border-bottom:3px double #333;align-items:center}
+#characters[data-archive=corporate] .portrait-plinth{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:15px;width:min(100%,380px);justify-self:center;min-height:0;overflow:visible;background:repeating-linear-gradient(0deg,#00000003 0 1px,transparent 1px 4px),#eeeeE7;border:1px solid #444;border-radius:12px;padding:28px;box-shadow:0 0 0 6px #bdbdb6,0 0 0 7px #666,8px 14px 15px #0003;transform:rotate(-2deg)}
+#characters[data-archive=corporate] .portrait-plinth:before{inset:9px;border:1px solid #999;border-radius:5px;box-shadow:none;transform:none;z-index:0;pointer-events:none}
+#characters[data-archive=corporate] .portrait-plinth:after{display:none}
+.badge-clip{position:absolute;left:calc(50% - 18px);top:-63px;width:36px;height:75px;background:linear-gradient(90deg,#777,#dfdfdc 35%,#8b8b86 65%,#ddd);border:1px solid #777;border-radius:7px;box-shadow:2px 3px 3px #0003;z-index:2}
+.badge-clip:before{content:'';position:absolute;bottom:10px;left:6px;right:6px;height:6px;background:#333;border-radius:3px}
+.badge-heading{font:bold 18px/1.2 Arial,sans-serif;letter-spacing:-.02em;border-bottom:3px solid #222;padding-bottom:14px;position:relative}
+#characters[data-archive=corporate] .portrait-plinth .image-placeholder{display:grid;place-items:center;width:100%;height:auto;flex-shrink:0;aspect-ratio:3/4;background:#d6d6ce;border:1px solid #555;font:90px Georgia;color:#777}
+#characters[data-archive=corporate] .section-heading{border-image:repeating-conic-gradient(#222 0% 25%,#f6f6ef 0% 50%) 8;border-top-width:8px}
+#characters[data-archive=corporate] .portrait-plinth img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;background:#d6d6ce;border:1px solid #555;filter:saturate(.42) contrast(.96);padding:12px;animation:none}
+.badge-identity{position:relative;display:grid;gap:8px}.badge-identity small{font:10px 'Courier New',monospace;letter-spacing:.12em}.badge-identity strong{font:28px/1.15 'Times New Roman',serif;border-bottom:1px solid #888;padding-bottom:12px}
+.badge-barcode{height:30px;width:70%;background:repeating-linear-gradient(90deg,#222 0 1px,transparent 1px 3px,#222 3px 6px,transparent 6px 8px,#222 8px 10px,transparent 10px 15px);margin-top:6px}
+#characters[data-archive=corporate] .character-dossier{align-self:center;background:#f5f5ef;border:1px solid #333;padding:35px;box-shadow:5px 6px 0 #0002;transform:rotate(.4deg)}
+#characters[data-archive=corporate] .character-dossier:before{content:'PERSONNEL FILE / COMPANY & UNIT';font:11px 'Courier New',monospace;color:#222;letter-spacing:.1em;display:block;border-bottom:3px double #222;padding-bottom:15px}
+#characters[data-archive=corporate] .character-dossier h2{font:bold clamp(36px,4vw,60px)/1.05 'Times New Roman',serif;color:#222;border-bottom:1px solid #777;padding-bottom:20px}
+#characters[data-archive=corporate] .cast-subtitle{font:14px/1.8 'Courier New','Microsoft YaHei',monospace;color:#222;border-left:0;border-bottom:1px solid #aaa;padding:0 0 15px}
+#characters[data-archive=corporate] .cast-story{color:#222;font:15px/2 Georgia,'Microsoft YaHei',serif;margin:20px 0;max-height:300px}
+#characters[data-archive=corporate] .cast-controls button,#characters[data-archive=corporate] .subtle{color:#222;border-color:#444;border-radius:0;font:12px/1.8 'Courier New',monospace}
+#characters[data-archive=corporate] button:hover{background:#222;color:#f2f2ed}
+#characters[data-archive=corporate] .cast-folio{color:#444;font-family:'Courier New',monospace}
+#characters[data-archive=corporate] .character-quote{background:#efefe8;border:1px dashed #555;border-left:5px solid #222;color:#222;font-family:'Times New Roman',serif;grid-column:1/-1}
+#characters[data-archive=corporate] .quote-speaker{color:#222;font-family:'Courier New',monospace}
+#characters[data-archive=corporate] .cards{border-bottom:3px double #222;padding:35px 8px 20px}
+#characters[data-archive=corporate] .tarot{border:1px solid #444;border-radius:3px;background:#eeeee7;color:#222;height:210px;padding-top:28px;box-shadow:3px 3px 0 #0002;flex-basis:145px}
+#characters[data-archive=corporate] .tarot:before{content:'';position:absolute;top:8px;left:calc(50% - 16px);width:32px;height:5px;border-radius:3px;background:#8a8a82}
+#characters[data-archive=corporate] .tarot img{filter:saturate(.42) contrast(.96);height:125px;background:#d7d7d0}
+#characters[data-archive=corporate] .tarot[aria-pressed=true]{background:#fff;border:2px solid #111}
+#characters[data-archive=corporate] .tarot .card-title{font:bold 14px/1.4 'Times New Roman',serif;color:#222}
+#characters[data-archive=corporate] .return-link{color:#222}
+#character-dialog[data-archive=corporate]{color:#222;background:#f1f1e9;border:3px double #333;font-family:Georgia,serif}
+#character-dialog[data-archive=corporate] h2{font:bold 44px 'Times New Roman',serif}
+#character-dialog[data-archive=corporate] img{filter:saturate(.42) contrast(.96)}
+@media(max-width:700px){#characters[data-archive=corporate]{padding:110px 20px 90px}#characters[data-archive=corporate] .character-stage{grid-template-columns:1fr;padding:65px 12px 20px;gap:35px}#characters[data-archive=corporate] .portrait-plinth{width:min(100%,340px);padding:22px}#characters[data-archive=corporate] .portrait-plinth img{height:auto;aspect-ratio:3/4}#characters[data-archive=corporate] .character-dossier{padding:25px}.badge-heading{font-size:15px}}
+
+/* Engraved margins and uneven letterpress ink. */
+#characters[data-archive=corporate] .section-heading{background-image:repeating-linear-gradient(125deg,#2227 0 1px,transparent 1px 6px),repeating-linear-gradient(55deg,#2227 0 1px,transparent 1px 6px);background-size:90px 100%,90px 100%;background-position:left top,right top;background-repeat:no-repeat;padding-left:110px;padding-right:110px}
+#characters[data-archive=corporate] .section-heading h1{position:relative;isolation:isolate;text-shadow:.6px .5px 0 #222,-.4px 0 0 #2228}
+#characters[data-archive=corporate] .section-heading h1:before{content:'';position:absolute;inset:-12px -20px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 19% 65%,#2222 0 5%,transparent 5.5%),radial-gradient(ellipse at 82% 35%,#2223 0 3%,transparent 3.5%),radial-gradient(circle at 15% 24%,#2229 0 2px,transparent 3px),radial-gradient(circle at 87% 80%,#2228 0 3px,transparent 4px),radial-gradient(circle at 78% 15%,#2226 0 1px,transparent 2px),radial-gradient(circle at 23% 89%,#2228 0 2px,transparent 3px);transform:rotate(-2deg)}
+#characters[data-archive=corporate] .cards{background-image:repeating-linear-gradient(135deg,#2225 0 1px,transparent 1px 5px);background-size:100% 12px;background-repeat:no-repeat;background-position:left bottom}
+#characters[data-archive=corporate] .return-link{position:relative}
+#characters[data-archive=corporate] .return-link:before,#characters[data-archive=corporate] .return-link:after{content:'';position:absolute;top:50%;width:clamp(45px,13vw,220px);height:42px;background:repeating-linear-gradient(125deg,#2229 0 1px,transparent 1px 5px);transform:translateY(-50%);pointer-events:none}
+#characters[data-archive=corporate] .return-link:before{right:calc(100% + 25px)}
+#characters[data-archive=corporate] .return-link:after{left:calc(100% + 25px)}
+.archive-loading{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#edede6f5;color:#222;transition:opacity .25s;pointer-events:none}
+.archive-loading.leaving{opacity:0}.archive-loading-sheet{width:min(540px,85vw);padding:42px;border:3px double #222;box-shadow:8px 8px 0 #2222;background:#f6f5ee;font:16px/2 'Courier New',monospace}
+.archive-loading small{display:block;border-bottom:1px solid #333;padding-bottom:12px;margin-bottom:20px;font-size:11px;letter-spacing:.15em}
+.archive-typed:after{content:'▌';animation:archiveCursor .55s steps(1) infinite}@keyframes archiveCursor{50%{opacity:0}}
+@media(max-width:700px){#characters[data-archive=corporate] .section-heading{background-size:20px 100%,20px 100%;padding-left:30px;padding-right:30px}#characters[data-archive=corporate] .return-link:before,#characters[data-archive=corporate] .return-link:after{width:35px}}
+@media(prefers-reduced-motion:reduce){.archive-typed:after{animation:none}}
+/* A worn paper file, with doubled freehand rules. */
+#characters[data-archive=corporate]{background-image:radial-gradient(ellipse at 5% 8%,#b6924440,transparent 42%),radial-gradient(ellipse at 95% 90%,#aa7f3835,transparent 40%),linear-gradient(#eae2ccdf,#eae2ccdf),repeating-conic-gradient(#242320 0% 25%,#faf4e5 0% 50%);background-size:auto,auto,auto,72px 72px}
+#characters[data-archive=corporate]:after{border-radius:2px 7px 4px 1px;box-shadow:inset 2px -1px 0 #2228,1px 2px 0 #2225;transform:rotate(.15deg) skewX(.12deg)}
+#characters[data-archive=corporate] .portrait-plinth{background-color:#e9dfc3;background-image:radial-gradient(ellipse at 0% 100%,#af873a28,transparent 60%),repeating-linear-gradient(0deg,#55401d08 0 1px,transparent 1px 4px);border-radius:9px 13px 8px 12px;transform-origin:50% -35px;animation:badgeSway 7s ease-in-out infinite}
+#characters[data-archive=corporate] .portrait-plinth:before{border-radius:4px 7px 3px 6px;transform:rotate(.35deg);box-shadow:1px 1px 0 #44331e50}
+#characters[data-archive=corporate] .portrait-plinth img{padding:0;object-fit:cover;object-position:center bottom;display:block}
+#characters[data-archive=corporate] .section-heading,#characters[data-archive=corporate] .character-dossier,#characters[data-archive=corporate] .character-quote{background-color:#eee5cf}
+#characters[data-archive=corporate] .character-dossier{border-radius:1px 4px 2px 5px;box-shadow:5px 6px 0 #49392125}
+#characters[data-archive=corporate] .character-dossier:after{border-radius:3px 1px 5px 2px;box-shadow:1px -1px 0 #2225;transform:rotate(-.6deg) skewX(.25deg)}
+#characters[data-archive=corporate] .badge-heading{border-bottom:0;background:linear-gradient(179.6deg,transparent 45%,#222 47% 67%,transparent 70%) left bottom/100% 5px no-repeat}
+#characters[data-archive=corporate] .military-archive{margin:45px auto 55px;padding:30px;background:#20201e;color:#eee5cf;border:3px double #b1a68d;box-shadow:4px 5px 0 #28251c55;max-width:1120px;transform:rotate(-.2deg)}
+#characters[data-archive=corporate] .military-archive .eyebrow{color:#d5c9aa}.military-archive h2{font:32px Georgia,serif;margin:10px 0 25px}
+.military-photos{display:flex;gap:22px;overflow-x:auto;padding:5px 5px 18px}.military-photo{flex:0 0 205px;display:flex;flex-direction:column;gap:12px;align-items:center;background:#131312;color:#e9dec2;border:1px solid #8c826c;padding:12px;cursor:pointer;transform:rotate(1deg)}.military-photo:nth-child(even){transform:rotate(-1deg)}.military-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:bottom;filter:saturate(.42);background:#080808}.military-photo small{font:10px 'Courier New',monospace}.military-empty{height:290px;justify-content:center;border:1px dashed #a59a80;font:14px 'Courier New',monospace}.military-photo .image-placeholder{height:235px;display:grid;place-items:center;font-size:65px}
+@keyframes badgeSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-.6deg) translateY(3px)}}
+@media(prefers-reduced-motion:reduce){#characters[data-archive=corporate] .portrait-plinth{animation:none}}
+@media(max-width:700px){#characters[data-archive=corporate] .military-archive{padding:20px 15px}.military-photo{flex-basis:165px}}
+#characters[data-archive=corporate]:after,#characters[data-archive=corporate] .character-dossier:after{border:7px solid transparent;border-image:url('assets/archive-ink-frame.svg') 12 stretch;box-shadow:none}
+/* Print wear replaces the yellow wash: neutral stock, graphite rubs and ink transfer. */
+#characters[data-archive=corporate]{background-color:#e8e7df;background-image:url('assets/archive-paper-grain.svg'),linear-gradient(#e9e8dfec,#e9e8dfec),repeating-conic-gradient(#32332e 0% 25%,#f8f7ef 0% 50%);background-size:320px 320px,auto,72px 72px;background-repeat:repeat}
+#characters[data-archive=corporate] .section-heading,#characters[data-archive=corporate] .character-dossier,#characters[data-archive=corporate] .character-quote{background-color:#f0efe5}
+#characters[data-archive=corporate] .portrait-plinth{background-color:#eeeee6;background-image:url('assets/archive-paper-grain.svg'),url('assets/archive-ink-smear.svg'),linear-gradient(100deg,#00000009,transparent 18%,transparent 90%,#0000000c);background-size:220px 220px,160px 75px,auto;background-position:0 0,right -56px bottom 58px,0 0;background-repeat:repeat,no-repeat,no-repeat;box-shadow:0 0 0 6px #bdbdb6,0 0 0 7px #666,8px 14px 15px #0003}
+#characters[data-archive=corporate] .portrait-plinth:before{background:url('assets/archive-ink-smear.svg') left -80px top -24px/140px 65px no-repeat;opacity:.75}
+#characters[data-archive=corporate] .section-heading{background-image:url('assets/archive-paper-grain.svg'),url('assets/archive-ink-smear.svg'),repeating-linear-gradient(125deg,#2226 0 1px,transparent 1px 6px),repeating-linear-gradient(55deg,#2226 0 1px,transparent 1px 6px);background-size:320px 320px,210px 100px,65px 100%,65px 100%;background-position:0 0,right 60px top -52px,left top,right top;background-repeat:repeat,no-repeat,no-repeat,no-repeat}
+#characters[data-archive=corporate] .section-heading h1,#characters[data-archive=corporate] .character-dossier h2{-webkit-mask-image:url('assets/archive-title-wear.svg');mask-image:url('assets/archive-title-wear.svg');mask-mode:luminance;mask-size:540px 110px;mask-repeat:repeat;text-shadow:.6px .4px #3336}
+#characters[data-archive=corporate] .section-heading h1:before{display:none}
+#characters[data-archive=corporate] .character-dossier{background-image:url('assets/archive-paper-grain.svg'),url('assets/archive-ink-smear.svg'),repeating-linear-gradient(0deg,transparent 0 31px,#2424240a 31px 32px);background-size:240px 240px,200px 95px,auto;background-position:0 0,right -65px bottom -34px,0 0;background-repeat:repeat,no-repeat,repeat;padding-bottom:55px}
+#characters[data-archive=corporate] .character-dossier:after{background:linear-gradient(90deg,#2223,transparent) left 13px top 17px/100px 1px no-repeat;pointer-events:none}
+#characters[data-archive=corporate] .cast-story{font-family:'Courier New','Microsoft YaHei',monospace;font-size:15px;line-height:2;color:#282923}
+#characters[data-archive=corporate] .badge-heading{font-family:'Courier New',monospace;font-size:17px;letter-spacing:-.05em;text-shadow:1px .5px #2223}
+#characters[data-archive=corporate] .badge-barcode{opacity:.82;clip-path:polygon(0 0,100% 0,100% 92%,73% 97%,54% 89%,32% 100%,0 94%)}
+#characters[data-archive=corporate] .character-quote{position:relative;background-image:url('assets/archive-paper-grain.svg');padding-inline:65px}
+#characters[data-archive=corporate] .character-quote:before{content:'“';position:absolute;left:20px;top:8px;font:bold 65px/1 Georgia;color:#242520;transform:rotate(-8deg);background:#d6d6cd;padding:0 7px;clip-path:polygon(0 6%,97% 0,100% 96%,4% 100%)}
+#characters[data-archive=corporate] .tarot{background-color:#eeeee5;background-image:url('assets/archive-paper-grain.svg')}
+.archive-document-mark{position:absolute;right:25px;bottom:18px;font:9px 'Courier New',monospace;letter-spacing:.18em;color:#3339;transform:rotate(-2deg);border:1px solid #3336;padding:4px 8px;pointer-events:none}
+@media(max-width:700px){#characters[data-archive=corporate] .section-heading{background-size:220px 220px,120px 60px,20px 100%,20px 100%}#characters[data-archive=corporate] .character-quote{padding-inline:45px}}
+#characters[data-archive=corporate] .character-dossier{background-position:0 0,right -95px bottom -38px,0 0}
+#characters[data-archive=corporate] .portrait-plinth:before{background-position:left -88px top -32px}
+/* The complete archive is a printed editorial sheet, rather than a checkerboard interface. */
+body:has(#characters[data-archive=corporate]:not([hidden])){background:#d9d3c0 url('assets/archive-print-stock.svg') repeat;color:#302d25}
+body:has(#characters[data-archive=corporate]:not([hidden])) .rain-layer{display:none}
+body:has(#characters[data-archive=corporate]:not([hidden])) header{background:#302d26 url('assets/archive-paper-grain.svg');color:#eeeadb;border:0;box-shadow:0 4px 0 #302d2633;padding-block:17px;font:12px 'Courier New',monospace}
+body:has(#characters[data-archive=corporate]:not([hidden])) header a{color:#eeeadb}
+body:has(#characters[data-archive=corporate]:not([hidden])) header .brand{font-family:'Times New Roman',serif}
+#characters[data-archive=corporate]{max-width:1500px;margin:0 auto;background:#e6e0d0 url('assets/archive-print-stock.svg') repeat;padding:140px 6% 90px;box-shadow:0 0 45px #312a1b25;position:relative}
+#characters[data-archive=corporate]:after{inset:12px 18px;border:0;transform:none;background:linear-gradient(90deg,#443b2725,transparent 7%,transparent 93%,#443b2725);z-index:0}
+#characters[data-archive=corporate]>*{position:relative;z-index:1}
+#characters[data-archive=corporate] .section-heading{background:transparent;border:0;border-bottom:2px solid #4a4435;box-shadow:none;padding:0 0 30px;text-align:left;margin-bottom:24px}
+#characters[data-archive=corporate] .section-heading:before{content:'PERSONNEL RECORDS     /     COMPANY & UNIT     /     ARCHIVE EDITION';background:#3e392d url('assets/archive-paper-grain.svg');color:#eee8d7;border:0;padding:12px 16px;margin:0 0 25px;clip-path:polygon(0 8%,15% 2%,30% 6%,46% 0,64% 5%,82% 1%,100% 7%,99.5% 92%,82% 96%,63% 91%,42% 99%,21% 94%,0 100%)}
+#characters[data-archive=corporate] .section-heading h1{font:900 clamp(42px,6vw,84px)/.98 'Times New Roman',serif;letter-spacing:-.065em;text-transform:uppercase;max-width:900px;margin:18px 0 24px;color:#39362d}
+#characters[data-archive=corporate] .section-heading .eyebrow{font-size:11px;letter-spacing:.22em;text-align:left;margin:0}
+#characters[data-archive=corporate] .section-heading p{font-family:'Courier New','Microsoft YaHei',monospace;font-size:13px;text-align:left}
+#characters[data-archive=corporate] .section-heading .subtle{top:65px;background:#e3ddcd}
+#characters[data-archive=corporate] .character-stage{padding:40px 0 20px;gap:5%;grid-template-columns:.85fr 1.15fr;border-bottom:1px dashed #736b57;min-height:0}
+#characters[data-archive=corporate] .portrait-plinth{width:min(100%,380px);background:#ded8c8 url('assets/archive-print-stock.svg');border:1px solid #6e6653;border-radius:0;padding:22px;box-shadow:3px 5px 0 #3b34232b;transform-origin:50% -20px}
+#characters[data-archive=corporate] .portrait-plinth:before{inset:5px;border:1px solid #514a3766;border-radius:0;box-shadow:none;background:url('assets/archive-ink-smear.svg') left -89px top -32px/150px 70px no-repeat}
+#characters[data-archive=corporate] .portrait-plinth:after{display:block;content:'';position:absolute;inset:0;background:url('assets/archive-paper-grain.svg');mix-blend-mode:multiply;opacity:.45;pointer-events:none;z-index:3}
+#characters[data-archive=corporate] .badge-clip{width:26px;height:49px;left:calc(50% - 13px);top:-33px;background:#423f36;border:2px solid #25241e;border-radius:2px;box-shadow:2px 2px #0003}
+#characters[data-archive=corporate] .badge-clip:before{background:#ddd8c7;left:5px;right:5px;height:3px}
+#characters[data-archive=corporate] .badge-heading{font:13px 'Courier New',monospace;letter-spacing:.1em;color:#353328;padding-bottom:12px}
+#characters[data-archive=corporate] .portrait-plinth img{filter:saturate(.35) contrast(1.08);background:#aaa99e;border:1px solid #514a38}
+#characters[data-archive=corporate] .badge-identity strong{font:23px 'Times New Roman',serif}.badge-identity small{letter-spacing:.1em}
+#characters[data-archive=corporate] .character-dossier{align-self:stretch;background:transparent url('assets/archive-paper-grain.svg');border:0;border-left:1px solid #635b4344;border-radius:0;box-shadow:none;transform:none;padding:0 0 45px 30px}
+#characters[data-archive=corporate] .character-dossier:after{display:none}
+#characters[data-archive=corporate] .character-dossier:before{background:#433e30 url('assets/archive-paper-grain.svg');color:#f0ebd9;border:0;padding:12px 18px;font:11px 'Courier New',monospace;clip-path:polygon(0 4%,20% 0,40% 8%,65% 1%,85% 7%,100% 0,99% 94%,70% 100%,42% 94%,18% 99%,0 93%)}
+#characters[data-archive=corporate] .character-dossier h2{margin:30px 0 20px;font-size:52px;border-bottom:1px solid #746d56;color:#3a3529}
+#characters[data-archive=corporate] .cast-subtitle{border-bottom:1px dashed #7f7559;font-size:13px;color:#39352b}
+#characters[data-archive=corporate] .cast-story{min-height:110px;margin:25px 0;font:14px/2.2 'Courier New','Microsoft YaHei',monospace;background:repeating-linear-gradient(0deg,transparent 0 30px,#4c42220c 30px 31px);color:#39352b}
+#characters[data-archive=corporate] .cast-controls button{background:#ddd6c1;border:1px solid #75694d;padding:9px 13px;font-size:11px;box-shadow:1px 2px 0 #40392320}
+#characters[data-archive=corporate] .character-quote{background:#d7d0bc url('assets/archive-print-stock.svg');border:0;border-block:1px dashed #716850;color:#39352b;margin:30px 0 20px;padding-block:24px}
+#characters[data-archive=corporate] .character-quote:before{background:#3c382b;color:#e6dfcb;font-size:50px;top:18px}
+#characters[data-archive=corporate] .cards{background:transparent;border:0;padding-top:35px;gap:18px}
+#characters[data-archive=corporate] .tarot{background:#ded7c3 url('assets/archive-print-stock.svg');border:1px solid #807359;border-radius:0;box-shadow:2px 3px 0 #574b2e25;transform:rotate(-1deg);height:215px}
+#characters[data-archive=corporate] .tarot:nth-child(even){transform:rotate(1deg)}
+#characters[data-archive=corporate] .tarot[aria-pressed=true]{background:#eee7d5 url('assets/archive-print-stock.svg');border:2px solid #514632}
+#characters[data-archive=corporate] .tarot img{filter:saturate(.35) contrast(1.1)}
+#characters[data-archive=corporate] .return-link{border-radius:0;border:0;border-bottom:1px solid #5a513c;font:12px 'Courier New',monospace}
+body:has(#characters[data-archive=corporate]:not([hidden])) .editor-bar{background:#373329 url('assets/archive-paper-grain.svg');color:#e8e1ca;font-family:'Courier New',monospace;border-top:3px double #b8ac8c}
+body:has(#characters[data-archive=corporate]:not([hidden])) .editor-bar button,body:has(#characters[data-archive=corporate]:not([hidden])) .editor-bar a,body:has(#characters[data-archive=corporate]:not([hidden])) .import-label{color:#e8e1ca;border-color:#aaa087}
+#character-dialog[data-archive=corporate]{background:#e4decd url('assets/archive-print-stock.svg');color:#363227}
+@media(max-width:700px){#characters[data-archive=corporate]{padding:110px 25px 80px}#characters[data-archive=corporate] .section-heading .subtle{position:static}#characters[data-archive=corporate] .character-stage{grid-template-columns:1fr;gap:40px;padding-top:35px}#characters[data-archive=corporate] .character-dossier{padding:0 0 40px;border-left:0}#characters[data-archive=corporate] .section-heading:before{font-size:9px;letter-spacing:0}#characters[data-archive=corporate] .section-heading h1{font-size:43px}}
+#characters[data-archive=corporate] .tarot .image-placeholder{color:#6d6350;background:transparent}#characters[data-archive=corporate] .tarot:hover{background:#ccc2a8;color:#302c23}#characters[data-archive=corporate] .tarot:hover .card-title{color:#302c23}
