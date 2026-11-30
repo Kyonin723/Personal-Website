@@ -1,0 +1,20 @@
+#project-score{width:min(860px,calc(100% - 24px));max-height:86svh;margin:auto;padding:0;color:#38251f;background:#eadbbd;border:5px double #967344;box-shadow:0 25px 90px #080504b3}
+#project-score::backdrop{background:#100b0be0}
+#project-score form{position:sticky;top:0;z-index:2;text-align:right;padding:.6rem 1rem;background:#eadbbdf5}
+#project-score button{background:#402924;color:#fff0cf;border:1px solid #967344;padding:.5rem .9rem;cursor:pointer}
+.score-sheet{position:relative;isolation:isolate;padding:0 clamp(1rem,7vw,5rem) 3rem}
+.score-sheet::before{content:'';position:absolute;inset:0;background:url('behind-watermark.png') center top / min(90%,650px) auto repeat-y;opacity:.15;pointer-events:none;z-index:-1}
+#score-title{font:italic clamp(2rem,6vw,4.4rem)/1.05 Georgia,serif;color:#542a2a;margin:1.3rem 0 2rem}
+.staves{color:#783e33;font:2rem Georgia;padding:.35rem 0;background:repeating-linear-gradient(to bottom,#8c694869 0 1px,transparent 1px 7px) center / 100% 29px no-repeat}
+.score-notes{background:repeating-linear-gradient(transparent 0 31px,#98784532 31px 32px)}
+#project-score .score-notes p{color:#38251f;font:1rem/32px Georgia,'Songti SC',SimSun,serif;margin:0 0 32px;overflow-wrap:anywhere}
+
+/* The paper and illustration stay still while the score scrolls. */
+#project-score{overflow:hidden;isolation:isolate}
+#project-score[open]{display:flex;flex-direction:column}
+#project-score::before{content:'';position:absolute;inset:0;background:url('behind-watermark.png') center / contain no-repeat;opacity:.15;z-index:-1;pointer-events:none}
+#project-score form{position:relative;flex:none;background:#eadbbd}
+#project-score .score-scroll{overflow:auto;overscroll-behavior:contain;min-height:0}
+.score-sheet::before{content:none}
+.score-notes{background:none}
+#project-score .score-notes p{line-height:1.6;margin:0 0 .55em}

@@ -20,5 +20,5 @@ const editableFields=[];
 function addTextField(id,label,node){const original=node.innerText;editableFields.push({id,label,node,original});node.dataset.textId=id;}
 addTextField('story-title-zh','故事标题 · 中文',storyHeading);addTextField('story-title-en','故事标题 · English',englishHeading);
 chineseCopy.querySelectorAll('p').forEach((p,i)=>addTextField(`story-zh-${i+1}`,`中文故事 · 第 ${i+1} 段`,p));englishCopy.querySelectorAll('p').forEach((p,i)=>addTextField(`story-en-${i+1}`,`英文故事 · 第 ${i+1} 段`,p));
-addTextField('world-title','早期设计 · 主标题',document.querySelector('#world h2'));addTextField('world-intro','早期设计 · 简介',document.querySelector('.world-intro'));addTextField('cover-subtitle','封面 · 副标题',document.querySelector('.cover-subtitle'));
+addTextField('world-title','早期设计 · 主标题',document.querySelector('#world h2'));addTextField('world-intro','早期设计 · 简介',document.querySelector('.world-intro'));addTextField('cover-subtitle-v2','封面 · 副标题',document.querySelector('.cover-subtitle'));
 const savedTexts={};

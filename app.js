@@ -4,7 +4,7 @@ document.body.classList.toggle('visitor',visitor);
 const blankCharacter=()=>({id:crypto.randomUUID(),name:'',subtitle:'',bio:'',image:''});
 const blankWorld=(name='')=>({id:crypto.randomUUID(),name,title:'Whom do you want to visit?',intro:'选择一张角色牌，听听他们的故事。',image:'',characters:Array.from({length:8},blankCharacter)});
 let data={version:1,worlds:[blankWorld('Wonderland'),blankWorld(),blankWorld(),blankWorld()]},db,currentWorld,currentCharacter,editTarget,transitioning=false,activePage;
-data=window.PUBLISHED_HOME;
+data=structuredClone(window.PUBLISHED_HOME);
 const teamPage=location.pathname.endsWith('/team.html');
 if(teamPage)data={version:1,worlds:[blankWorld('Team projects')],books:Array.from({length:3},()=>({...blankCharacter(),url:''}))};
 const ready=Promise.resolve();
@@ -94,7 +94,4 @@ function initAtmosphere(){
   for(let i=0;i<22;i++){const line=el('i');line.style.cssText='--x:'+((i*47.3)%100)+'%;--delay:'+(-i*.061)+'s;--duration:'+(0.36+i%4*.09)+'s;--length:'+(18+i%5*7)+'vh';lines.append(line);}
 }
 
-// Keep local editing on the original game origin, preserving its saved image/text edits.
-if(location.hostname==='127.0.0.1'&&location.port==='4174'){
-  document.querySelectorAll('a[href="wonderland/index.html"]').forEach(a=>a.href='http://127.0.0.1:4173/#cover');
-}
+

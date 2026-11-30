@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="world.css">
   <script src="editorial.js" defer></script>
   <link rel="stylesheet" href="editorial.css">
-<link rel="stylesheet" href="magic.css"><script src="magic.js" defer></script><script src="portal.js" defer></script><link rel="stylesheet" href="theatre.css"><script src="theatre.js" defer></script><link rel="stylesheet" href="../deployment.css"></head>
+<link rel="stylesheet" href="magic.css"><script src="magic.js" defer></script><script src="portal.js" defer></script><link rel="stylesheet" href="../deployment.css"></head>
 <body>
   <a class="skip" href="#project">跳到项目介绍</a>
   <header class="site-header">
@@ -32,7 +32,7 @@
       <div class="cover-page">
         <p class="eyebrow">SELECTED PROJECT · 01</p>
         <h1 id="game-title"><span class="sr-only">Wonderful Madness Land</span><span class="title-crop"><img src="assets/title.png" alt="" width="1000" height="1000"></span></h1>
-        <p class="cover-subtitle">当熟悉的童话，<br>开始显露陌生的另一面。</p>
+        <p class="cover-subtitle">不管你在哪里，身处何方，如何遭遇，都不要忘记保持那颗赤诚的童心。</p>
         <div class="cover-intro"><h2>PROJECT INTRODUCTION</h2><p>一款以《爱丽丝梦游仙境》为灵感的 2D 横版跳跃解谜游戏。在逐渐崩塌的仙境中，探索房间、改变体型，从不寻常的细节里寻找出口。</p></div>
         <a class="text-link" href="#room">翻开第一章 <span aria-hidden="true">↗</span></a>
       </div>
@@ -43,12 +43,12 @@
     </section>
 
     <section class="project section-wrap" id="project" aria-labelledby="project-heading">
-      <div class="section-heading"><p class="eyebrow">01 / DESIGN INTENTION</p><h2 id="project-heading">不是所有的出口，<br>都能以原来的大小通过。</h2></div>
+      <div class="section-heading"><p class="eyebrow">01 / DESIGN INTENTION</p><h2 id="project-heading">从‘小’看到大</h2></div>
       <div class="project-copy"><p class="lead">我想把童话中的“变小”，变成理解世界的一种方式。</p><p>项目将爱丽丝的奇异冒险与封闭空间中的探索结合起来。熟悉的家具、镜子与窗户成为叙事线索；体型变化则让玩家重新观察刚刚走过的地方。</p><p>我负责游戏整体策划与程序开发，把探索、获得能力、发现线索和解开机关串成可以逐步学习的关卡流程。</p><div class="keywords"><span>叙事探索</span><span>体型变化</span><span>环境解谜</span><span>2D 平台跳跃</span></div></div>
     </section>
 
     <section class="room section-wrap" id="room" aria-labelledby="room-heading">
-      <div class="room-heading"><div><p class="eyebrow">02 / LEVEL DESIGN</p><h2 id="room-heading">THE ROOM<span>第一章 · 房间</span></h2></div><p class="mission"><span>MAIN MISSION</span>找到钥匙，打开窗户，离开房间。</p></div>
+      <div class="room-heading"><div><p class="eyebrow">02 / LEVEL DESIGN</p><h2 id="room-heading">THE ROOM</h2></div><p class="mission"><span>MAIN MISSION</span>找到钥匙，打开窗户，离开房间。</p></div>
       <div class="room-layout">
         <figure class="map"><img src="assets/room-map.png" alt="第一关房间全景：左侧书架与镜子、中部箱子和窗户、右侧书柜与打字机" loading="lazy" width="1572" height="814"><figcaption>第一关场景设计 · 家具既是空间的一部分，也是玩家探索的线索。</figcaption></figure>
         <aside class="field-notes" aria-labelledby="notes-heading"><span class="note-label">DESIGN NOTES / 01</span><h3 id="notes-heading">让发现，自然发生。</h3><p>房间保持较慢的移动节奏和较近的镜头，让玩家有时间观察细节。</p><p>先找到药水，再学会缩小；在使用能力后发现钥匙，把新机制转化为一次明确的解谜收获。</p><p class="hand-note">改变尺度，<br>也改变看待房间的方式。</p></aside>
@@ -61,7 +61,7 @@
 
     <div id="additional-levels"></div>
 
-    <section class="practice section-wrap" id="practice" aria-labelledby="practice-heading"><div class="section-heading"><p class="eyebrow">04 / DEVELOPMENT PRACTICE</p><h2 id="practice-heading">把设计意图，<br>落实到每一次操作。</h2><p class="section-note">当前开发重点：让第一关的探索顺序与操作反馈更加清楚。</p></div><div class="practice-list"><article><span>01</span><div><h3>有前置条件的能力解锁</h3><p>把“调查书架、发现药水、解锁缩小、取得钥匙”组织成明确的阶段，避免玩家提前触发后续事件。</p></div></article><article><span>02</span><div><h3>一致的交互入口</h3><p>使用 E 调查、拾取和开窗；对白期间锁定移动，防止重复触发。补全文字与继续对白使用同一套操作。</p></div></article><article><span>03</span><div><h3>体型与运动状态</h3><p>缩小由单一逻辑控制，恢复体型前检查空间，并加入跳跃输入缓存与离地宽限。碰撞与完整流程仍在持续打磨。</p></div></article></div></section>
+    <section class="practice section-wrap" id="practice" aria-labelledby="practice-heading"><div class="section-heading"><p class="eyebrow">04 / DEVELOPMENT PRACTICE</p><h2 id="practice-heading">把设计意图，<br>落实到每一次操作。</h2></div><div class="practice-list"><article><span>01</span><div><h3>有前置条件的能力解锁</h3><p>把“调查书架、发现药水、解锁缩小、取得钥匙”组织成明确的阶段，避免玩家提前触发后续事件。</p></div></article><article><span>02</span><div><h3>一致的交互入口</h3><p>使用 E 调查、拾取和开窗；对白期间锁定移动，防止重复触发。补全文字与继续对白使用同一套操作。</p></div></article><article><span>03</span><div><h3>体型与运动状态</h3><p>缩小由单一逻辑控制，恢复体型前检查空间，并加入跳跃输入缓存与离地宽限。碰撞与完整流程仍在持续打磨。</p></div></article></div></section>
 
     <section class="author section-wrap" id="author" aria-labelledby="author-heading"><div><p class="eyebrow">BEHIND THE PROJECT</p><h2 id="author-heading">Yinze Li</h2><p class="author-role">游戏整体策划 / 程序开发</p></div><div class="author-copy"><p>我在这个项目中关注叙事、空间与玩法之间的联系：让一个环境细节成为线索，让一种能力改变探索路径，再把这些设计转化为可以操作的游戏体验。</p><p class="credits">游戏美术：Tong Wu <span>·</span> Unity / C#</p><p class="status-note">本页展示开发中的游戏项目与设计过程。</p></div></section>
   </main>
@@ -69,5 +69,6 @@
   
 </body>
 </html>
+
 
 

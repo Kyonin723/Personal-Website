@@ -1,0 +1,29 @@
+#home{isolation:isolate;overflow:hidden}
+.rabbit-scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.rabbit-scene canvas{position:absolute;width:min(92vw,1300px);height:auto;aspect-ratio:1;right:-24%;top:-120px;opacity:.49;mask-image:radial-gradient(circle,#000 35%,transparent 71%);animation:rabbit-spin 84s linear infinite}
+.rabbit-scene span{position:absolute;top:var(--y);left:var(--x);display:grid;place-items:center;width:clamp(26px,4vw,66px);aspect-ratio:2/3;background:#f5eedc;color:#25243e;border:1px solid #9c87a8;border-radius:5px;box-shadow:0 8px 25px #211b5545;font-size:clamp(18px,2.8vw,44px);animation:card-float 8s ease-in-out infinite alternate;transform:rotate(var(--angle))}
+.rabbit-scene span:nth-of-type(1){--x:5%;--y:10%;--angle:-26deg}
+.rabbit-scene span:nth-of-type(2){--x:65%;--y:10%;--angle:24deg;color:#983753;animation-delay:-3s}
+.rabbit-scene span:nth-of-type(3){--x:80%;--y:54%;--angle:-33deg;animation-delay:-5s}
+.rabbit-scene span:nth-of-type(4){--x:92%;--y:76%;--angle:26deg;color:#983753;animation-delay:-2s}
+#home #welcome{font-size:clamp(42px,7vw,112px);line-height:.99;letter-spacing:-.045em}
+#welcome span,#welcome em{display:inline-block;animation:title-pop .95s cubic-bezier(.18,.82,.25,1.14) both}
+#welcome em{animation-delay:.18s}
+#welcome span::after{content:'✦';display:inline-block;color:#806ab8;font-size:.36em;margin-left:.35em;vertical-align:top}
+#book-slots .reserve-book img.is-vertical{height:clamp(145px,14vw,210px);width:auto;max-width:100%;object-fit:contain}
+@keyframes rabbit-spin{to{transform:rotate(1turn)}}
+@keyframes card-float{to{transform:translate(18px,-36px) rotate(calc(var(--angle) + 30deg))}}
+@keyframes title-pop{from{opacity:0;transform:translateY(35px) rotate(-6deg) scale(.85);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:650px){.rabbit-scene canvas{right:-44%;top:-15px;width:130vw}.rabbit-scene span:nth-of-type(2){--x:85%}}
+@media(prefers-reduced-motion:reduce){.rabbit-scene canvas,.rabbit-scene span,#welcome span,#welcome em{animation:none}}
+
+/* Clean print lettering and a second rabbit hole behind the shelf. */
+#home #welcome{font-family:Georgia,'Times New Roman',serif;line-height:1.04;letter-spacing:-.065em;font-size:clamp(35px,6.25vw,102px)}
+#home #welcome span{font-weight:700;color:#25203e}
+#home #welcome span::after{content:none}
+#home #welcome em{font-family:Georgia,serif;font-size:.96em;color:#504181}
+#library{isolation:isolate;position:relative}
+.library-vortex canvas{top:auto;right:auto;left:-30%;bottom:-24vw;opacity:.29;width:min(1100px,110vw);animation-direction:reverse}
+#library #library-title{font:900 clamp(30px,5vw,74px)/1.12 Rockwell,Georgia,serif;letter-spacing:-.045em;color:#292247;text-shadow:1px 2px #f4eaf1}
+#library-title span{display:inline-block;font-size:.55em;color:#69558b;vertical-align:middle}
+#library-title span:last-child{transform:scaleX(-1)}

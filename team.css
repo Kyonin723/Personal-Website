@@ -5,3 +5,34 @@
 .poster .art,.poster.shoot .art,.poster.campus .art{left:5%;top:32%;width:90%;height:54%;object-fit:contain;object-position:center;filter:none;mix-blend-mode:normal;opacity:1;border:0}
 @media(max-width:760px){header{align-items:start;gap:20px}nav{gap:15px;font-size:10px}.exhibition{padding:45px 6%}.poster-wall{grid-template-columns:1fr 1fr;gap:7%;padding-top:75px}.poster{padding:18px}.poster .title{font-size:37px}.poster .bottom{left:18px;right:18px;font-size:8px}.soon{display:none}.poster-caption{display:block}.poster-caption span{display:block}.wall-end span{display:none}#detail{padding:30px 6%}.detail-hero{grid-template-columns:1fr;gap:25px}.gallery{grid-template-columns:1fr}.ink-window{padding:22px}.window-heading h2{font-size:30px}.exhibition-caption{font-size:10px}footer .edit-only{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(min-width:761px){.gallery.shoot-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.shoot-gallery img{height:clamp(200px,24vw,420px);object-fit:contain}.shoot-gallery figcaption{gap:10px;align-items:start}.shoot-gallery figcaption span{flex:1}.shoot-gallery figcaption .edit{flex-shrink:0}}
+/* Campus project: paper hang tag */
+#campus-download-card{position:relative;padding-top:88px;align-self:start;max-width:230px;width:100%;justify-self:center}
+#campus-download-card:before{content:'';position:absolute;top:0;left:50%;height:115px;width:1px;background:#77705f;transform:rotate(8deg);transform-origin:top;z-index:2}
+#campus-download-card .poster{position:relative;min-height:0;height:330px;width:100%;padding:62px 25px 28px;background:#e5dbc7;color:#282722;border:0;clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 25px,100% 100%,0 100%,0 25px);box-shadow:none;transform:rotate(3deg);transform-origin:50% 22px;transition:transform .35s ease,background .35s ease;text-align:left}
+#campus-download-card .poster:hover{transform:rotate(-2deg);background:#eee4cf}
+#campus-download-card .poster:before{content:'';position:absolute;top:17px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#f1f0ea;border:3px solid #a89a7c;box-shadow:0 1px 2px #514b3b55;z-index:3}
+#campus-download-card .poster:after{inset:9px;border:1px solid #a59b8666;clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%,0 20px)}
+#campus-download-card .poster .number{font-size:10px;letter-spacing:.18em;color:#6a614e;border-bottom:1px solid #a99c8177;padding-bottom:14px}
+#campus-download-card .poster .title{font:normal 32px/1.5 var(--serif);margin-top:22px;letter-spacing:.08em}
+#campus-download-card .poster .bottom{left:25px;right:25px;bottom:28px;font-size:9px;letter-spacing:.1em;border-top:1px solid #a99c8177;padding-top:16px;gap:10px}
+#campus-download-card .poster-caption{margin-top:26px;color:#696452;font-size:10px;gap:12px}
+@media(max-width:760px){#campus-download-card{max-width:230px;padding-top:60px;margin:15px auto 30px}#campus-download-card:before{height:87px}}
+@media(prefers-reduced-motion:reduce){#campus-download-card .poster{transition:none}}
+
+/* Three matching hang tags, with preview art revealed inside the first two. */
+#posters{grid-template-columns:repeat(3,minmax(0,230px));justify-content:center;gap:clamp(14px,5vw,70px);padding-top:34px}
+#posters .poster-wrap,#posters #campus-download-card{position:relative;padding-top:64px;margin:0;width:100%;max-width:none}
+#posters .poster-wrap::before,#posters #campus-download-card::before{content:'';position:absolute;top:0;left:50%;height:86px;width:1px;background:#77705f;transform:none;z-index:2;pointer-events:none}
+#posters .poster-wrap::after{content:none}
+#posters .poster{position:relative;width:100%;height:330px;min-height:0;aspect-ratio:auto;padding:57px 23px 24px;background:#e5dbc7;color:#282722;border:0;clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 25px,100% 100%,0 100%,0 25px);box-shadow:none;transform:none;text-align:left}
+#posters .poster:hover,#posters .poster:focus-visible{background:#f0e5cc}
+#posters .poster:before{content:'';position:absolute;top:16px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#f1f0ea;border:3px solid #a89a7c;box-shadow:0 1px 2px #514b3b55}
+#posters .poster:after{inset:9px;border:1px solid #a59b8666}
+#posters .poster .number{font-size:10px;color:#6a614e;border-bottom:1px solid #a99c8177;padding-bottom:12px}
+#posters .poster .title{font:normal clamp(19px,2.4vw,31px)/1.15 var(--serif);margin-top:16px}
+#posters .poster .bottom{left:23px;right:23px;bottom:24px;font-size:9px;border-top:1px solid #a99c8177;padding-top:10px;gap:8px}
+#posters .poster .art{top:49%;left:10%;width:80%;height:29%;object-fit:contain;mix-blend-mode:normal;filter:none;border:0;opacity:0;transform:translateY(-12px) scaleY(.88);transition:opacity .2s,transform .3s;pointer-events:none}
+#posters .poster:hover .art,#posters .poster:focus-visible .art{opacity:1;transform:none}
+@media(hover:none){#posters .poster:active .art{opacity:1;transform:none}}
+@media(max-width:560px){#posters{grid-template-columns:minmax(0,230px);gap:26px}}
+@media(prefers-reduced-motion:reduce){#posters .poster .art{transition:none}}
