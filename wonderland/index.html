@@ -17,7 +17,9 @@
   <link rel="stylesheet" href="world.css">
   <script src="editorial.js" defer></script>
   <link rel="stylesheet" href="editorial.css">
-<link rel="stylesheet" href="magic.css"><script src="magic.js" defer></script><script src="portal.js" defer></script><link rel="stylesheet" href="../deployment.css"></head>
+<link rel="stylesheet" href="magic.css"><script src="magic.js" defer></script><script src="portal.js" defer></script><style>
+#twins-open{margin-inline-start:1em;cursor:pointer;background:transparent;font:inherit;color:var(--gold);border:0;border-bottom:1px solid #b78b48;border-radius:0;padding:10px 0}#twins-story{position:fixed;margin:auto;width:min(760px,92vw);padding:0;overflow:hidden;border:1px solid #c3a575;color:#f4e7c9;background:linear-gradient(#263930ee,#25372ff5),url(assets/paper.png) center/cover}#twins-story::backdrop{background:#090b0ac9}#twins-story::before{content:"";position:absolute;inset:0;background:url(assets/alice-story.png) right bottom/contain no-repeat;opacity:.18;pointer-events:none}#twins-story article{position:relative;max-height:66vh;overflow:auto;overscroll-behavior:contain;padding:0 clamp(22px,5vw,64px) 32px;line-height:1.95}#twins-story form{position:relative;text-align:right;padding:12px}#twins-story button{background:transparent;color:inherit;border:1px solid #af966c;cursor:pointer;padding:.4em .8em}
+@media(prefers-reduced-motion:no-preference){#twins-story[open]{animation:open-story .32s ease-out}#twins-story[open]::backdrop{animation:story-shade .32s ease-out}}@keyframes open-story{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@keyframes story-shade{from{opacity:0}to{opacity:1}}</style><link rel="stylesheet" href="../deployment.css"></head>
 <body>
   <a class="skip" href="#project">跳到项目介绍</a>
   <header class="site-header">
@@ -34,7 +36,7 @@
         <h1 id="game-title"><span class="sr-only">Wonderful Madness Land</span><span class="title-crop"><img src="assets/title.png" alt="" width="1000" height="1000"></span></h1>
         <p class="cover-subtitle">不管你在哪里，身处何方，如何遭遇，都不要忘记保持那颗赤诚的童心。</p>
         <div class="cover-intro"><h2>PROJECT INTRODUCTION</h2><p>一款以《爱丽丝梦游仙境》为灵感的 2D 横版跳跃解谜游戏。在逐渐崩塌的仙境中，探索房间、改变体型，从不寻常的细节里寻找出口。</p></div>
-        <a class="text-link" href="#room">翻开第一章 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#room">翻开第一章 <span aria-hidden="true">↗</span></a><button class="text-link" id="twins-open" aria-haspopup="dialog">关卡背景介绍 <span aria-hidden="true">↗</span></button>
       </div>
       <div class="binding" aria-hidden="true"><img src="assets/ring.svg" alt=""><img src="assets/ring.svg" alt=""><img src="assets/ring.svg" alt=""><img src="assets/ring.svg" alt=""><img src="assets/ring.svg" alt=""><img src="assets/ring.svg" alt=""></div>
       <span class="cover-folio">YINZE LI / GAME DESIGN PORTFOLIO</span>
@@ -64,7 +66,7 @@
     <section class="practice section-wrap" id="practice" aria-labelledby="practice-heading"><div class="section-heading"><p class="eyebrow">04 / DEVELOPMENT PRACTICE</p><h2 id="practice-heading">把设计意图，<br>落实到每一次操作。</h2></div><div class="practice-list"><article><span>01</span><div><h3>有前置条件的能力解锁</h3><p>把“调查书架、发现药水、解锁缩小、取得钥匙”组织成明确的阶段，避免玩家提前触发后续事件。</p></div></article><article><span>02</span><div><h3>一致的交互入口</h3><p>使用 E 调查、拾取和开窗；对白期间锁定移动，防止重复触发。补全文字与继续对白使用同一套操作。</p></div></article><article><span>03</span><div><h3>体型与运动状态</h3><p>缩小由单一逻辑控制，恢复体型前检查空间，并加入跳跃输入缓存与离地宽限。碰撞与完整流程仍在持续打磨。</p></div></article></div></section>
 
     <section class="author section-wrap" id="author" aria-labelledby="author-heading"><div><p class="eyebrow">BEHIND THE PROJECT</p><h2 id="author-heading">Yinze Li</h2><p class="author-role">游戏整体策划 / 程序开发</p></div><div class="author-copy"><p>我在这个项目中关注叙事、空间与玩法之间的联系：让一个环境细节成为线索，让一种能力改变探索路径，再把这些设计转化为可以操作的游戏体验。</p><p class="credits">游戏美术：Tong Wu <span>·</span> Unity / C#</p><p class="status-note">本页展示开发中的游戏项目与设计过程。</p></div></section>
-  <section class="section-wrap" id="level-3d" aria-labelledby="level-3d-title" style="padding-block:clamp(3rem,7vw,7rem)">
+    <section class="section-wrap" id="level-3d" aria-labelledby="level-3d-title" style="padding-block:clamp(3rem,7vw,7rem)">
       <h2 id="level-3d-title">3D关卡下的表现</h2>
       <figure style="margin:2rem 0">
         <a href="assets/statue-plaza-route.png"><img src="assets/statue-plaza-route.png" alt="雕像广场路线图，标出了常态移动、缩小后发现的路线和取得钥匙后的回程" loading="lazy" style="display:block;width:100%;height:auto"></a>
@@ -78,7 +80,13 @@
   </main>
   <footer><span>Yinze Li · Wonderful Madness Land</span><a href="#cover">回到封面 ↑</a></footer>
   
-</body>
+<dialog id="twins-story" aria-labelledby="twins-title"><form method="dialog"><button aria-label="关闭关卡背景介绍">关闭 ×</button></form><article tabindex="0"><h2 id="twins-title">关卡背景介绍</h2>
+<p>Dee和Dum是一对感情非常好的双胞胎，可惜，这对双胞胎于常人有着些许不同——在出生时，医生惊恐地发现胎儿的半个身子粘连在了一起。医生想将他们通过手术分开，可惜他们的部分器官也连在了一起，这就意味着他们必须共用一个器官，想要活下来另一方就得死去。医生本想等着弱小的那个因为营养不够死去再尝试手术，可是即便如此艰难，双胞胎二人还是非常坚强地活了下来。</p>
+<p>这本是一件励志的事，可他们的父母不这么想，生下如此畸形的胎儿，在他们的村庄会被诟病成恶魔，于是狠心将他们遗弃在了孤儿院。哥哥的名字叫Dee，他比弟弟强壮许多，似乎这具肉体的营养全都被Dee所吸收了，弟弟Dum总是有气无力地挂在他身上。孤儿院的生活对两兄弟来说并不好过，天生的畸形让他们总是被其他儿童霸凌。</p>
+<p>可他们依然坚强地活了下来，直到畸形秀开始在他们那片区域开始变得流行，双胞胎被畸形秀剧团看上，终于离开孤儿院开始表演。在表演中，他们赚到了人生第一桶金。即使是出于猎奇心理的鼓掌与喝彩，也让兄弟俩感到被需要以及满足。兄弟俩相依为命，虽然艰苦，但在他们的努力下生活也开始好转。</p>
+<p>但是好景不长，弟弟身体的状态却每况愈下。剧团不需要这样的拖累，将他们送进医院…可他们不知道，他们面临的将是新的地狱。医院免费的住院费代价则是一直被用于试验，以及一些双胞胎心理上的研究。</p>
+<p>——直到有一天，Dum起床时感觉非常疲惫，四周静悄悄的，哥哥不复往日的热闹。他内心顿感不妙，扭头看去，只见Dee转过头，鲜红色的血从眼鼻口中流出，流了满脸。这一刻，复杂的情绪充斥着他的内心，心里的防线也逐渐崩塌……</p></article></dialog>
+<script>document.getElementById('twins-open').onclick=()=>document.getElementById('twins-story').showModal();</script></body>
 </html>
 
 

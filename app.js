@@ -22,46 +22,16 @@ function revealPage(page){
   nodes.forEach((node,i)=>{node.classList.add('reveal');node.style.setProperty('--entrance-delay',Math.min(i%5*85,340)+'ms');revealObserver.observe(node);});
 }
 const revealObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('revealed');revealObserver.unobserve(e.target);}},{threshold:.08});
-async function showPage(){
-  if(transitioning)return;
-  transitioning=true;
-  const hash=location.hash.slice(1)||(teamPage?'library':'home');
-  currentWorld=data.worlds.find(w=>hash==='world/'+w.id)||(hash==='characters'?data.worlds[0]:null);
-  const id=currentWorld?'characters':hash==='library'?'library':'home',next=$(id);
-  const vertical=activePage&&((activePage.id==='home'&&id==='library')||(activePage.id==='library'&&id==='home'));
-  const direction=id==='home'?-1:1;
-  const overlay=document.querySelector('.fall-lines');
-  try{
-    if(activePage&&activePage!==next&&!reducedMotion.matches){
-      if(vertical){overlay.classList.toggle('rising',direction<0);overlay.classList.add('running');}
-      await activePage.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY('+(-direction*(vertical?110:35))+'px) scale(.98)'}],{duration:vertical?360:220,easing:'ease-in',fill:'forwards'}).finished;
-    }
-    document.querySelectorAll('.screen').forEach(p=>{p.getAnimations().forEach(a=>a.cancel());p.hidden=p!==next;});
-    if(currentWorld)renderWorld();activePage=next;window.scrollTo(0,0);
-    document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-    document.title=(currentWorld?currentWorld.name:id==='library'?(teamPage?'团队项目':'作品书架'):'Where stories become worlds')+' · Yinze Li';
-    revealPage(next);
-    if(!reducedMotion.matches)await next.animate([{opacity:0,transform:'translateY('+(direction*(vertical?100:35))+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:vertical?600:420,easing:'cubic-bezier(.16,1,.3,1)'}).finished;
-  }finally{overlay.classList.remove('running');transitioning=false;transitionUntil=Date.now()+650;}
-  if((location.hash.slice(1)||(teamPage?'library':'home'))!==hash)showPage();
+function showPage(){
+  const library=$('library');
+  if(location.hash!=='#library')history.replaceState(history.state,'',location.pathname+location.search+'#library');
+  currentWorld=null;
+  document.querySelectorAll('.screen').forEach(page=>{page.hidden=page!==library;});
+  activePage=library;
+  document.title='作品书架 · Yinze Li';
+  revealPage(library);
 }
 window.addEventListener('hashchange',()=>ready.then(showPage));
-let wheelTotal=0,wheelTime=0,touchStart=null,touchRoute=null;
-function scrollRoute(delta){
-  if(transitioning||Date.now()<transitionUntil||document.querySelector('dialog[open]'))return null;
-  if(activePage?.id==='home'&&delta>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-8)return 'library';
-  if(activePage?.id==='library'&&delta<0&&scrollY<=5)return 'home';
-  return null;
-}
-window.addEventListener('wheel',e=>{
-  if(e.ctrlKey||e.target.closest('input,textarea,select,dialog'))return;
-  const route=scrollRoute(e.deltaY);if(!route){wheelTotal=0;return;}
-  const now=Date.now();if(now-wheelTime>250||Math.sign(wheelTotal)!==Math.sign(e.deltaY))wheelTotal=0;
-  wheelTime=now;wheelTotal+=e.deltaY;
-  if(Math.abs(wheelTotal)>150){wheelTotal=0;location.hash=route;}
-},{passive:true});
-window.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientY;touchRoute={down:scrollRoute(1),up:scrollRoute(-1)};},{passive:true});
-window.addEventListener('touchend',e=>{if(touchStart===null)return;const delta=touchStart-e.changedTouches[0].clientY;const route=delta>0?touchRoute.down:touchRoute.up;if(Math.abs(delta)>90&&route&&scrollRoute(delta)===route)location.hash=route;touchStart=null;},{passive:true});
 function openEditor(target,kind){if(visitor)return;editTarget=target;$('editor-title').textContent=kind==='world'?'编辑世界':kind==='book'?'编辑图书':'编辑角色';$('edit-fields').replaceChildren();const fields=kind==='book'?[['name','作品名称'],['subtitle','类别 / 副标题'],['bio','作品简介'],['url','作品链接（https://… 或站内路径）']]:kind==='world'?[['name','世界名称'],['title','页面标题'],['intro','页面简介']]:[['name','角色名称'],['subtitle','角色副标题'],['quote','角色台词'],['bio','角色故事']];for(const [key,label]of fields){const wrapper=el('label','',label),input=el(key==='bio'||key==='intro'?'textarea':'input');input.name=key;input.value=target[key]||'';input.maxLength=key==='bio'?20000:2000;wrapper.append(input);$('edit-fields').append(wrapper);}$('edit-image').value='';$('remove-image').checked=false;$('edit-error').textContent='';$('editor').showModal();}
 document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());$('edit-world').onclick=()=>openEditor(currentWorld,'world');$('edit-character').onclick=()=>{$('character-dialog').close();openEditor(currentCharacter,'character');};
 $('edit-form').onsubmit=async e=>{e.preventDefault();const submit=e.submitter;submit.disabled=true;try{const values=Object.fromEntries(new FormData(e.target));let image=editTarget.image;const file=$('edit-image').files[0];if(file){if(!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)||file.size>10*1024*1024)throw new Error('请选择 10 MB 以内的 PNG、JPG、WebP 或 GIF。');image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}if($('remove-image').checked)image='';if(Object.hasOwn(values,'url')&&values.url&&!safeBookURL(values.url))throw new Error('请输入有效的 HTTPS 链接或站内路径。');Object.assign(editTarget,values,{image});render();await persist();$('editor').close();}catch(error){$('edit-error').textContent=error.message||'图片读取失败';}finally{submit.disabled=false;}};

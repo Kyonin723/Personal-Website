@@ -13,3 +13,38 @@ main{padding-top:0}
 article h3,.download a,footer button{border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%);padding-right:24px}
 :where(.toolbar button,.download a,footer button):focus-visible{outline:2px dashed currentColor;outline-offset:-5px}
 @media(max-width:750px){.toolbar button,.toolbar button[aria-pressed=true]{padding:8px 6px 10px}.chapter-cover p{display:block;font-size:11px;margin:5px 0 0 16px;padding-left:9px}}
+
+.manual-index{display:none}.catalog-mode .manual-index{display:block;width:min(1050px,92%);margin:auto;padding:3vh 0;overflow:auto;color:#fff1cd}.catalog-mode .toolbar,.catalog-mode>main,.catalog-mode>footer{display:none}.manual-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,42px);padding:12px}.manual-row button{aspect-ratio:3/4;padding:1em;background:#ebd8ae;color:#263d52;border:1px solid #896d48;border-left:12px solid #ad835a;box-shadow:3px 3px #ede2cb,6px 6px #ac916d,8px 10px 16px #172b4480;font:bold clamp(17px,2vw,30px) serif;cursor:pointer}.manual-row button:nth-child(2){background:#c5d8d2}.manual-row button:nth-child(3){background:#dacadd}.manual-row i{display:block;font:normal 2em serif;margin-bottom:.6em}.manual-row button:is(:hover,:focus-visible){transform:translateY(-4px)}#manual-back{cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;padding:.5em}.catalog-mode{overflow-y:auto}@media(max-width:600px){.manual-row{grid-template-columns:1fr}.manual-row button{aspect-ratio:auto;text-align:left}.manual-row i{display:inline;margin-right:1em}}
+.catalog-mode .manual-index{margin:0 auto;padding-top:clamp(24px,6vh,70px)}
+#manual-heading{color:#fff5da;text-shadow:0 2px 3px #253956}
+.manual-row small{display:block;margin-top:.8em;font:500 .52em sans-serif;letter-spacing:.12em}
+.manual-row button:disabled{cursor:default;opacity:1;transform:none}
+#horror-cover{background:linear-gradient(155deg,#aaa9a5,#494a4a 54%,#202122);color:#fff;border-color:#515252;text-shadow:0 1px 4px black}
+#horror-reader{box-sizing:border-box;position:fixed;margin:auto;width:min(94vw,960px);height:min(90dvh,1050px);max-height:92dvh;padding:0;overflow:hidden;color:#eeeae4;border:1px solid #777;background:linear-gradient(127deg,#434442 0%,#303130 17%,#303130 17.12%,#212223 17.3%,#242525 78%,#353637 78.1%,#242526 78.4%);box-shadow:0 12px 65px #000b}
+#horror-reader[open]{display:flex;flex-direction:column}#horror-reader::backdrop{background:#111c;backdrop-filter:blur(5px)}#horror-reader form{padding:14px 5%;border-bottom:1px solid #797974}#horror-reader button{background:transparent;color:#eee;border:1px solid #888;padding:.5em 1em;cursor:pointer}
+#horror-reader article{box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:1rem clamp(20px,6vw,80px) 3rem;background:transparent;color:inherit;line-height:1.9}#horror-reader h2,#horror-reader h3{color:#faf7ee;background:transparent;border:0;padding:0;font-family:serif}#horror-reader p{color:inherit}#horror-reader img{display:block;max-width:100%;height:auto;margin:1rem auto}
+#narrative-reader{box-sizing:border-box;position:fixed;margin:auto;padding:0;width:min(94vw,900px);height:min(88dvh,1000px);border:1px solid #cac7c1;background:#faf9f5;color:#292c32}
+#narrative-reader[open]{display:flex;flex-direction:column}#narrative-reader::backdrop{background:#172030a6}
+#narrative-reader form{border-bottom:1px solid #ddd9d1;padding:14px 5%}#narrative-reader button{background:transparent;border:0;color:#424752;font:inherit;cursor:pointer}
+#narrative-reader article{box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:1.4rem clamp(20px,6vw,80px) 3rem;background:transparent;line-height:1.95}
+#narrative-reader :is(h1,h2,h3){color:#242730;background:transparent;border:0;padding:0;line-height:1.5}#narrative-reader h2{margin-top:2em;padding-top:.8em;border-top:1px solid #d6d3cd}#narrative-reader img{display:block;width:auto;max-width:100%;height:auto;margin:1.3em auto}
+
+@media (prefers-reduced-motion: no-preference) {
+  #horror-reader[open] { animation: horror-emerge 480ms ease-out; }
+  #narrative-reader[open] {
+    transform-origin: 12% 50%;
+    animation: narrative-unfold 400ms cubic-bezier(.18,.7,.22,1);
+  }
+  #horror-reader[open]::backdrop, #narrative-reader[open]::backdrop {
+    animation: manual-dim 280ms ease-out;
+  }
+}
+@keyframes horror-emerge {
+  from { opacity: 0; filter: blur(6px); transform: translateY(8px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes narrative-unfold {
+  from { opacity: 0; transform: perspective(1200px) rotateY(-15deg) translateY(6px); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0); }
+}
+@keyframes manual-dim { from { opacity: 0; } to { opacity: 1; } }
